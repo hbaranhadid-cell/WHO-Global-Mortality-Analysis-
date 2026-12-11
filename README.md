@@ -34,8 +34,11 @@ The generated visualization reveals profound gender disparities in global mortal
 
 ### Conclusion for Health Policy
 This analysis demonstrates that global mortality in 2016 was not gender-neutral. Understanding these structural disparities is critical for developing gender-responsive public health interventions and allocating healthcare resources effectively to mitigate preventable premature deaths.
-![Top 10 Specific Causes] (top10_specific_cause_dumbbell.png) 
+
 ### Top 10 Specific Causes of Death (Gender Disparities)
+
+![Top 10 Specific Causes](top10_specific_cause_dumbbell.png)
+
 * **Leading Global Killers:** Ischaemic heart disease and stroke account for the highest number of deaths worldwide, with males experiencing a noticeably higher mortality burden in both categories.
 * **Reversed Gender Gap in Dementia:** Alzheimer disease and other dementias stand out as a major exception, where female mortality significantly exceeds male mortality (largely due to higher female life expectancy).
 * **High Male Vulnerability:** External and lifestyle-related causes such as road injuries, lung cancers, and liver cirrhosis show wide gender gaps, disproportionately affecting men.
