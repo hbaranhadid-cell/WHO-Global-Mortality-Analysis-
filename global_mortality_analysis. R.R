@@ -20,7 +20,7 @@ clean_data <- data_2016 |>
 gender_data <- clean_data |>
   select(
     Disease = `...3`,
-    Male = `...7`,
+    Male = `...8`,
     Female = `...9`
   ) |>
   filter(Disease %in% c(
@@ -45,12 +45,12 @@ gender_data <- clean_data |>
 # 4. Generate Publication-Grade Visualization (Lancet Style)
 ggplot(data = gender_data, aes(x = reorder(Disease, -Deaths), y = Deaths, fill = Gender)) +
   geom_col(position = "dodge", width = 0.7) +
+  geom_text (aes (label = paste0 (round (Deaths / 1e6, 1), "M")), position = position_dodge (width = 0.7), vjust = -0.5, fontface = "bold") +
   theme_classic() +
   scale_fill_lancet() +
-  scale_y_continuous(
-    labels = scales::label_number(suffix = "M", scale = 1e-6),
-    expand = expansion(mult = c(0, 0.1))
-  ) +
+  scale_y_continuous ( 
+    labels = scales::label_number(suffix = "M", scale = 1e-6),  
+    expand = expansion(mult = c(0, 0.15))) +
   scale_x_discrete(labels = function(x) str_wrap(x, width = 20)) +
   theme(
     axis.text.x = element_text(color = "black", size = 9, face = "bold"),
@@ -70,5 +70,5 @@ ggplot(data = gender_data, aes(x = reorder(Disease, -Deaths), y = Deaths, fill =
   )
 
 # 5. Save the Final High-Resolution Plot
-ggsave("global_gender_disparities_plot.png", width = 10, height = 6, dpi = 300)
+ggsave("global_gender_disparities_v2.png", width = 10, height = 6, dpi = 300)
 
