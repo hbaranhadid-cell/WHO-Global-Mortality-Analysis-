@@ -7,7 +7,7 @@ The analysis and visualizations are implemented using **R** and formatted strict
 ## Data Visualization
 The final plot utilizes the official Lancet color palette (`scale_fill_lancet`) and features standardized publication-grade text wrapping and axis number formatting:
 
-![Global Gender Disparities in Mortality](global_gender_disparities_plot.png)
+![Global Gender Disparities in Mortality](global_gender_disparities_v2.png)
 
 ## Tools & Packages Used
 - **R Programming Language**
