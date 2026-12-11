@@ -72,3 +72,48 @@ ggplot(data = gender_data, aes(x = reorder(Disease, -Deaths), y = Deaths, fill =
 # 5. Save the Final High-Resolution Plot
 ggsave("global_gender_disparities_v2.png", width = 10, height = 6, dpi = 300)
 
+#=======================================================
+# part 2:  Top 10 specific causes  (Dumbbell Plot)
+#=======================================================
+colnames (clean_data)
+head (clean_data, 10) 
+# filter_disease
+specific_causes <- clean_data %>% filter (!is.na (...5), is.na (...6)) %>% select (
+  cause = ...5, 
+  Total = ...7, 
+  Male = ...8, 
+  Female = ...9,  
+) %>% 
+  arrange (desc (Total)) %>% 
+  slice_head (n = 10) 
+# basic structure of a dumbbell chart
+p_dumbbell <- ggplot (specific_causes)+
+  geom_segment (aes (x = Female,xend = Male, y = reorder (cause, Total), yend = reorder(cause, Total)), color = "gray70", linewidth = 1.5)+ 
+  geom_point (aes (x = Female, y = reorder(cause, Total), color = "Female"), size = 4)+
+  geom_point(aes(x = Male, y = reorder(cause, Total), color = "Male"), size = 4)
+print (p_dumbbell) 
+#char formatting & styling
+p_dumbbell_final <- p_dumbbell + 
+  scale_color_manual (
+    name = "Gender", 
+    values = c("Female" = "#1B365D", "Male" = "#D9381E")
+  ) +
+  scale_x_continuous(
+    labels = scales:: label_number (scale = 1e-6, suffix = "M") 
+  ) +
+  labs (
+    title = "Top 10 Specific Causes of Death by Gender (2016)", 
+    subtitle = "Comparison of mortality rates between males and females", 
+    x = "Number of Deaths",
+    y = NULL, 
+    caption = "Source: World Health Organization (WHO)"
+  ) +
+  theme_minimal (base_size = 11) +
+theme ( 
+  plot.title = element_text (face = "bold", size = 13), 
+  legend.position = "top")
+print(p_dumbbell_final) 
+  #saving for GitHub
+ggsave("top10_specific_cause_dumbbell.png", plot = p_dumbbell_final, width = 10, height = 6, dpi = 300, bg = "white")
+
+ 
