@@ -72,9 +72,9 @@ ggplot(data = gender_data, aes(x = reorder(Disease, -Deaths), y = Deaths, fill =
 # 5. Save the Final High-Resolution Plot
 ggsave("global_gender_disparities_v2.png", width = 10, height = 6, dpi = 300)
 
-#=======================================================
+#=========================================================================
 # part 2:  Top 10 specific causes  (Dumbbell Plot)
-#=======================================================
+#=========================================================================
 colnames (clean_data)
 head (clean_data, 10) 
 # filter_disease
