@@ -162,7 +162,7 @@ p_age <- ggplot (age_long, aes (x = Deaths, y = reorder (Cause, Total), fill = A
 print (p_age) 
 # chart formatting & styling
 p_age_final <- p_age +
-  scale_fill_viridis_d (option = "plasma", direction = -1, name = "Age_Group") +
+  scale_fill_viridis_d (option = "plasma", direction = -1, name = "Age Group") +
   scale_x_continuous (labels = scales::percent) +
   labs (
     title = "Age Distribution Across Top 5 Global Cause of Death (2016)",
