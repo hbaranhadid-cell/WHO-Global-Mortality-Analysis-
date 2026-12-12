@@ -115,5 +115,68 @@ theme (
 print(p_dumbbell_final) 
   #saving for GitHub
 ggsave("top10_specific_cause_dumbbell.png", plot = p_dumbbell_final, width = 10, height = 6, dpi = 300, bg = "white")
+#===================================
+#part 3: mortality by age group
+#===================================
+library (tidyverse) 
+age_data <- clean_data %>% 
+  #filter_data
+  filter (!is.na(...5), is.na(...6)) %>%
+  mutate (
+    `0-28 days` = ...10 + ...18,
+    `1-59 months` = ...11 + ...19,
+    `5-14 years` = ...12 + ...20,
+    `15-29 years` = ...13 + ...21,
+    `30-49 years` = ...14 + ...22,
+    `50-59 years` = ...15 + ...23,
+    `60-69 years` = ...16 + ...24,
+    `70+ years` = ...17 + ...25
+  ) %>%
+  select (
+    Cause = ...5,
+    Total = ...7,
+    `0-28 days`, `1-59 months`, `5-14 years`, `15-29 years`, 
+    `30-49 years`, `50-59 years`, `60-69 years`, `70+ years`
+  ) %>%
+  arrange( desc (Total)) %>%
+  slice_head (n = 5) 
+print (age_data) 
+#reshape the chart from wide to long
+age_long <- age_data %>%
+  pivot_longer (
+    cols = `0-28 days` : `70+ years`,
+    names_to = "Age_Group",
+    values_to = "Deaths"
+  )
+head (age_long, 10) 
+#locking the logical combination of age group
+age_long <- age_long %>%
+  mutate (
+    Age_Group = factor (Age_Group, levels = c (
+      "0-28 days", "1-59 months", "5-14 years", "15-29 years",
+      "30-49 years", "50-59 years", "60-69 years", "70+ years"
+  )))
+#Stacked bar chart
+p_age <- ggplot (age_long, aes (x = Deaths, y = reorder (Cause, Total), fill = Age_Group)) +
+  geom_col (position = "fill")
+print (p_age) 
+# chart formatting & styling
+p_age_final <- p_age +
+  scale_fill_viridis_d (option = "plasma", direction = -1, name = "Age_Group") +
+  scale_x_continuous (labels = scales::percent) +
+  labs (
+    title = "Age Distribution Across Top 5 Global Cause of Death (2016)",
+    subtitle = "percentage share of mortality by age group for leading specific causes",
+    x = "Percentage of Total Deaths",
+    y = NULL,
+    caption = "Source: World Health Organization (WHO)"
+  ) +
+  theme_minimal (base_size = 11) +
+  theme (
+    plot.title = element_text (face = "bold", size = 13),
+    legend.position = "right"
+  )
+print (p_age_final)
+ggsave ("top5_causes_age_distribution.png", plot = p_age_final, width = 10, height = 6, dpi = 300, bg = "white")
 
  
