@@ -43,5 +43,10 @@ This analysis demonstrates that global mortality in 2016 was not gender-neutral.
 * **Reversed Gender Gap in Dementia:** Alzheimer disease and other dementias stand out as a major exception, where female mortality significantly exceeds male mortality (largely due to higher female life expectancy).
 * **High Male Vulnerability:** External and lifestyle-related causes such as road injuries, lung cancers, and liver cirrhosis show wide gender gaps, disproportionately affecting men.
 
+### 3. Age Distribution Across Top 5 Global Causes of Death (2016)
+![Age Distribution Across Top 5 Causes](top5_causes_age_distribution.png)
 
+* **Age-Specific Mortality Shift:** Non-communicable diseases such as Alzheimer disease, ischaemic heart disease, and stroke overwhelmingly affect older populations (aged 70+ and 60–69 years).
+* **Early-Life Vulnerability:** Lower respiratory infections exhibit a starkly different epidemiological profile, with a substantial proportion of deaths occurring among infants (0–28 days) and children under five (1–59 months).
+* **Policy Implication:** Effective public health interventions require age-targeted strategies—prioritizing maternal/child healthcare and vaccination for infectious respiratory diseases, alongside chronic disease management for aging populations.
 
